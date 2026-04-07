@@ -1,0 +1,168 @@
+/* --- 全域設定 --- */
+body {
+    margin: 0;
+    font-family: "Arial", "微軟正黑體", sans-serif;
+    background-color: #eef2f5; /* 稍微偏藍灰的底色，更有質感 */
+}
+
+/* --- 導覽列 (Flexbox 排版) --- */
+.navbar {
+    display: flex;
+    justify-content: space-between; 
+    align-items: center; 
+    background-color: #121212; /* 更深邃的黑 */
+    padding: 16px 40px;
+    color: white;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2); /* 導覽列加上微陰影 */
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: #a0a0a0;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 15px;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: #ffffff;
+}
+
+.register-btn {
+    background-color: #1890ff; /* Supercell 常見的亮藍色 */
+    color: white;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 8px; /* 圓角按鈕 */
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.1s, background-color 0.2s;
+}
+
+.register-btn:active {
+    transform: scale(0.95); /* 點擊時有縮小的回饋感 */
+}
+
+/* --- 登入表單區塊 (Flexbox 排版) --- */
+.login-container {
+    display: flex;
+    justify-content: center; 
+    align-items: center; 
+    min-height: 85vh; 
+}
+
+.login-card {
+    background-color: white;
+    padding: 45px 35px;
+    border-radius: 20px; /* 大圓角，增加遊戲感 */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08); /* 更柔和且大範圍的陰影 */
+    width: 100%;
+    max-width: 380px; 
+}
+
+.login-card h2 {
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 30px;
+    color: #222;
+    font-size: 24px;
+    letter-spacing: 0.5px;
+}
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.input-group label {
+    font-size: 14px;
+    font-weight: bold;
+    color: #444;
+}
+
+.input-group input[type="email"],
+.input-group input[type="password"],
+.input-group input[type="text"] {
+    padding: 14px;
+    border: 2px solid #e0e0e0; /* 較粗的邊框 */
+    border-radius: 10px; /* 輸入框也配合大圓角 */
+    font-size: 16px;
+    transition: border-color 0.3s ease;
+    outline: none;
+}
+
+/* 當點擊輸入框時，邊框會變藍色 */
+.input-group input[type="email"]:focus,
+.input-group input[type="password"]:focus,
+.input-group input[type="text"]:focus {
+    border-color: #1890ff; 
+}
+
+.checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 2px;
+}
+
+.checkbox-group label {
+    font-size: 13px;
+    font-weight: normal;
+    color: #666;
+    cursor: pointer;
+}
+
+.submit-btn {
+    background-color: #1890ff;
+    color: white;
+    border: none;
+    padding: 16px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 15px;
+    box-shadow: 0 4px 12px rgba(24, 144, 255, 0.3); /* 按鈕自帶發光陰影 */
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.submit-btn:hover {
+    background-color: #0076e6;
+}
+
+.submit-btn:active {
+    transform: scale(0.98); /* 點擊回饋 */
+}
+
+/* --- 手機版響應式設計 (RWD) --- */
+@media (max-width: 768px) {
+    .navbar {
+        padding: 15px 20px;
+    }
+    .nav-links {
+        display: none; 
+    }
+    .login-card {
+        padding: 35px 25px;
+        margin: 0 20px;
+        border-radius: 16px;
+    }
+}
