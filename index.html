@@ -1,51 +1,13 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-TW">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>登入系統練習</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-
-    <header class="navbar">
-        <div class="logo">SUPERCELL STORE</div>
-        <nav class="nav-links">
-            <a href="#">遊戲</a>
-            <a href="#">創作者</a>
-            <a href="#">支援</a>
-        </nav>
-        <div class="action-btn">
-            <button class="register-btn">註冊</button>
-        </div>
-    </header>
-
-    <main class="login-container">
-        <div class="login-card">
-            <h2>登入您的帳號</h2>
-            <form action="/fake-login-endpoint" method="POST" class="login-form">
-                
-                <div class="input-group">
-                    <label for="username">電子郵件</label>
-                    <input type="email" id="username" name="username" placeholder="請輸入 Email" required>
-                </div>
-                
-                <div class="input-group">
-                    <label for="password">密碼</label>
-                    <input type="password" id="password" name="password" placeholder="請輸入密碼" required>
-                    
-                    <div class="checkbox-group">
-                        <input type="checkbox" id="togglePassword">
-                        <label for="togglePassword">顯示密碼</label>
-                    </div>
-                </div>
-                
-                <button type="submit" class="submit-btn">登入</button>
-            </form>
-        </div>
-    </main>
-
-    <script src="script.js"></script>
-
-</body>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
 </html>

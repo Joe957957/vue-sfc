@@ -1,0 +1,6 @@
+/* --- 全域設定 --- */
+body {
+    margin: 0;
+    font-family: "Arial", "微軟正黑體", sans-serif;
+    background-color: #eef2f5; /* 稍微偏藍灰的底色，更有質感 */
+}

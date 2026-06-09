@@ -1,59 +1,37 @@
-/* --- 全域設定 --- */
-body {
-    margin: 0;
-    font-family: "Arial", "微軟正黑體", sans-serif;
-    background-color: #eef2f5; /* 稍微偏藍灰的底色，更有質感 */
-}
+<script setup>
+import { ref } from 'vue'
 
-/* --- 導覽列 (Flexbox 排版) --- */
-.navbar {
-    display: flex;
-    justify-content: space-between; 
-    align-items: center; 
-    background-color: #121212; /* 更深邃的黑 */
-    padding: 16px 40px;
-    color: white;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2); /* 導覽列加上微陰影 */
-}
+const showPassword = ref(false)
+</script>
 
-.logo {
-    font-size: 22px;
-    font-weight: 900;
-    letter-spacing: 1.5px;
-}
+<template>
+  <main class="login-container">
+      <div class="login-card">
+          <h2>登入您的帳號</h2>
+          <form action="/fake-login-endpoint" method="POST" class="login-form">
+              
+              <div class="input-group">
+                  <label for="username">電子郵件</label>
+                  <input type="email" id="username" name="username" placeholder="請輸入 Email" required>
+              </div>
+              
+              <div class="input-group">
+                  <label for="password">密碼</label>
+                  <input :type="showPassword ? 'text' : 'password'" id="password" name="password" placeholder="請輸入密碼" required>
+                  
+                  <div class="checkbox-group">
+                      <input type="checkbox" id="togglePassword" v-model="showPassword">
+                      <label for="togglePassword">顯示密碼</label>
+                  </div>
+              </div>
+              
+              <button type="submit" class="submit-btn">登入</button>
+          </form>
+      </div>
+  </main>
+</template>
 
-.nav-links {
-    display: flex;
-    gap: 30px;
-}
-
-.nav-links a {
-    color: #a0a0a0;
-    text-decoration: none;
-    font-weight: bold;
-    font-size: 15px;
-    transition: color 0.3s ease;
-}
-
-.nav-links a:hover {
-    color: #ffffff;
-}
-
-.register-btn {
-    background-color: #1890ff; /* Supercell 常見的亮藍色 */
-    color: white;
-    border: none;
-    padding: 10px 24px;
-    border-radius: 8px; /* 圓角按鈕 */
-    font-weight: bold;
-    cursor: pointer;
-    transition: transform 0.1s, background-color 0.2s;
-}
-
-.register-btn:active {
-    transform: scale(0.95); /* 點擊時有縮小的回饋感 */
-}
-
+<style scoped>
 /* --- 登入表單區塊 (Flexbox 排版) --- */
 .login-container {
     display: flex;
@@ -107,6 +85,7 @@ body {
     font-size: 16px;
     transition: border-color 0.3s ease;
     outline: none;
+    box-sizing: border-box;
 }
 
 /* 當點擊輸入框時，邊框會變藍色 */
@@ -154,15 +133,10 @@ body {
 
 /* --- 手機版響應式設計 (RWD) --- */
 @media (max-width: 768px) {
-    .navbar {
-        padding: 15px 20px;
-    }
-    .nav-links {
-        display: none; 
-    }
     .login-card {
         padding: 35px 25px;
         margin: 0 20px;
         border-radius: 16px;
     }
 }
+</style>
